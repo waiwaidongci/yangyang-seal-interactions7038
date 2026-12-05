@@ -1,0 +1,1769 @@
+{
+  "rule": "补测封签：每片一拉即废；两组各自拟合原有双模型并选预测差最大片；同片同时提交只开一单；晚到记录改选按开拉前后分别换片/共等/退回；重试不重复耗片。",
+  "alpha": 0.5,
+  "features": [
+    "dwell_s",
+    "humidity",
+    "stock_gsm"
+  ],
+  "readback": [
+    {
+      "group_id": "A",
+      "group_label": "甲组",
+      "model_version": 6,
+      "measured_coupon_count": 29,
+      "waiting_order_id": "O-005",
+      "waiting_coupon_id": "seal-in-095",
+      "order_state": "open",
+      "predictions": {
+        "linear_peel_n": 10.928529,
+        "interaction_peel_n": 23.551479,
+        "gap_n": 12.622951
+      },
+      "selection_rule": "argmax |p_interaction - p_linear| over unspent coupons",
+      "order_attempts": 0,
+      "predictions_at_submission": {
+        "coupon_id": "seal-in-095",
+        "linear_peel_n": 10.928529,
+        "interaction_peel_n": 23.551479,
+        "gap_n": 12.622951
+      }
+    },
+    {
+      "group_id": "B",
+      "group_label": "乙组",
+      "model_version": 3,
+      "measured_coupon_count": 26,
+      "waiting_order_id": "O-006",
+      "waiting_coupon_id": "seal-in-063",
+      "order_state": "open",
+      "predictions": {
+        "linear_peel_n": 15.322067,
+        "interaction_peel_n": 25.556623,
+        "gap_n": 10.234556
+      },
+      "selection_rule": "argmax |p_interaction - p_linear| over unspent coupons",
+      "order_attempts": 0,
+      "predictions_at_submission": {
+        "coupon_id": "seal-in-063",
+        "linear_peel_n": 15.322067,
+        "interaction_peel_n": 25.556623,
+        "gap_n": 10.234556
+      }
+    }
+  ],
+  "orders": [
+    {
+      "id": "O-001",
+      "coupon_id": "seal-in-051",
+      "waiters": [
+        "B"
+      ],
+      "state": "done",
+      "attempts": 2,
+      "created_tick": 1,
+      "started_tick": 3,
+      "finished_tick": 6,
+      "measured_peel_n": 1.173919,
+      "predictions_at_submission": {
+        "A": {
+          "coupon_id": "seal-in-051",
+          "linear_peel_n": 21.08486,
+          "interaction_peel_n": 2.156408,
+          "gap_n": 18.928452
+        },
+        "B": {
+          "coupon_id": "seal-in-051",
+          "linear_peel_n": 18.221541,
+          "interaction_peel_n": 1.853383,
+          "gap_n": 16.368158
+        }
+      }
+    },
+    {
+      "id": "O-002",
+      "coupon_id": "seal-in-095",
+      "waiters": [],
+      "state": "cancelled",
+      "attempts": 0,
+      "created_tick": 2,
+      "started_tick": null,
+      "finished_tick": null,
+      "measured_peel_n": null,
+      "predictions_at_submission": {
+        "A": {
+          "coupon_id": "seal-in-095",
+          "linear_peel_n": 9.981501,
+          "interaction_peel_n": 22.872013,
+          "gap_n": 12.890513
+        }
+      }
+    },
+    {
+      "id": "O-003",
+      "coupon_id": "seal-in-109",
+      "waiters": [
+        "A"
+      ],
+      "state": "done",
+      "attempts": 1,
+      "created_tick": 7,
+      "started_tick": 8,
+      "finished_tick": 9,
+      "measured_peel_n": 21.555259,
+      "predictions_at_submission": {
+        "A": {
+          "coupon_id": "seal-in-109",
+          "linear_peel_n": 6.756109,
+          "interaction_peel_n": 20.935742,
+          "gap_n": 14.179633
+        }
+      }
+    },
+    {
+      "id": "O-004",
+      "coupon_id": "seal-in-121",
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "state": "done",
+      "attempts": 1,
+      "created_tick": 10,
+      "started_tick": 11,
+      "finished_tick": 13,
+      "measured_peel_n": 24.751233,
+      "predictions_at_submission": {
+        "A": {
+          "coupon_id": "seal-in-121",
+          "linear_peel_n": 13.488227,
+          "interaction_peel_n": 24.349835,
+          "gap_n": 10.861607
+        },
+        "B": {
+          "coupon_id": "seal-in-121",
+          "linear_peel_n": 9.960466,
+          "interaction_peel_n": 23.80656,
+          "gap_n": 13.846093
+        }
+      }
+    },
+    {
+      "id": "O-005",
+      "coupon_id": "seal-in-095",
+      "waiters": [
+        "A"
+      ],
+      "state": "open",
+      "attempts": 0,
+      "created_tick": 14,
+      "started_tick": null,
+      "finished_tick": null,
+      "measured_peel_n": null,
+      "predictions_at_submission": {
+        "A": {
+          "coupon_id": "seal-in-095",
+          "linear_peel_n": 10.928529,
+          "interaction_peel_n": 23.551479,
+          "gap_n": 12.622951
+        }
+      }
+    },
+    {
+      "id": "O-006",
+      "coupon_id": "seal-in-063",
+      "waiters": [
+        "B"
+      ],
+      "state": "open",
+      "attempts": 0,
+      "created_tick": 14,
+      "started_tick": null,
+      "finished_tick": null,
+      "measured_peel_n": null,
+      "predictions_at_submission": {
+        "B": {
+          "coupon_id": "seal-in-063",
+          "linear_peel_n": 15.322067,
+          "interaction_peel_n": 25.556623,
+          "gap_n": 10.234556
+        }
+      }
+    }
+  ],
+  "coupons": [
+    {
+      "id": "seal-in-049",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.927039452751217,
+      "humidity": 47.79004736424185,
+      "stock_gsm": 194.51651935708037,
+      "true_peel_n": 15.284412879677703
+    },
+    {
+      "id": "seal-in-050",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.8414535949047135,
+      "humidity": 48.796865770735195,
+      "stock_gsm": 232.4765548301517,
+      "true_peel_n": 16.35535933164486
+    },
+    {
+      "id": "seal-in-051",
+      "status": "spent",
+      "return_count": 0,
+      "dwell_s": 2.3456731288102226,
+      "humidity": 69.23413292523514,
+      "stock_gsm": 250.11071263040304,
+      "true_peel_n": 1.173919297961617
+    },
+    {
+      "id": "seal-in-052",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.605633168700512,
+      "humidity": 33.43253705409625,
+      "stock_gsm": 278.62013308786277,
+      "true_peel_n": 21.495048237623788
+    },
+    {
+      "id": "seal-in-053",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.398982472616549,
+      "humidity": 68.35761598275872,
+      "stock_gsm": 147.42722321534504,
+      "true_peel_n": 22.07278843144577
+    },
+    {
+      "id": "seal-in-054",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.441387151820116,
+      "humidity": 52.32511955618742,
+      "stock_gsm": 169.62714539032493,
+      "true_peel_n": 14.573924683607741
+    },
+    {
+      "id": "seal-in-055",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.739831344826785,
+      "humidity": 35.90967589024035,
+      "stock_gsm": 125.5001908003322,
+      "true_peel_n": 6.332405694538017
+    },
+    {
+      "id": "seal-in-056",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.832899568140693,
+      "humidity": 45.03844859753535,
+      "stock_gsm": 208.016004909144,
+      "true_peel_n": 16.51560488282938
+    },
+    {
+      "id": "seal-in-057",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.067876654905802,
+      "humidity": 48.19866146372147,
+      "stock_gsm": 123.10489309009748,
+      "true_peel_n": 12.883989588683685
+    },
+    {
+      "id": "seal-in-058",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.3759576097984874,
+      "humidity": 59.434457888339765,
+      "stock_gsm": 182.81372665165017,
+      "true_peel_n": 10.757745341753449
+    },
+    {
+      "id": "seal-in-059",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.252930612661304,
+      "humidity": 62.54719688421109,
+      "stock_gsm": 125.0878884191919,
+      "true_peel_n": 20.292967736777438
+    },
+    {
+      "id": "seal-in-060",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.5741818343267884,
+      "humidity": 65.94369754785328,
+      "stock_gsm": 174.4843643412251,
+      "true_peel_n": 10.771206982418594
+    },
+    {
+      "id": "seal-in-062",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.87693047709986,
+      "humidity": 42.80638614833897,
+      "stock_gsm": 214.05868739992144,
+      "true_peel_n": 16.593835231150464
+    },
+    {
+      "id": "seal-in-063",
+      "status": "reserved",
+      "return_count": 0,
+      "dwell_s": 7.56873958036959,
+      "humidity": 65.98151678643623,
+      "stock_gsm": 140.91169962139654,
+      "true_peel_n": 25.75084248846235
+    },
+    {
+      "id": "seal-in-064",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 7.402976029894698,
+      "humidity": 59.71248999361771,
+      "stock_gsm": 196.59748088955843,
+      "true_peel_n": 20.963414687717624
+    },
+    {
+      "id": "seal-in-065",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.360581028410569,
+      "humidity": 61.94100686454146,
+      "stock_gsm": 108.26637733835733,
+      "true_peel_n": 20.89211390945409
+    },
+    {
+      "id": "seal-in-066",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.291550324948517,
+      "humidity": 46.035129145734906,
+      "stock_gsm": 198.813284295075,
+      "true_peel_n": 15.549142158341047
+    },
+    {
+      "id": "seal-in-067",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.1192158513369104,
+      "humidity": 34.97811236595786,
+      "stock_gsm": 221.7120659560373,
+      "true_peel_n": 21.63528514991713
+    },
+    {
+      "id": "seal-in-068",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.9157734963321955,
+      "humidity": 62.64523335547973,
+      "stock_gsm": 269.55233072910977,
+      "true_peel_n": 9.687586175513745
+    },
+    {
+      "id": "seal-in-069",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.418391606879827,
+      "humidity": 37.9626660434753,
+      "stock_gsm": 216.03093637445681,
+      "true_peel_n": 17.833356513986335
+    },
+    {
+      "id": "seal-in-070",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.619521186675745,
+      "humidity": 67.88240017568805,
+      "stock_gsm": 189.28065386419468,
+      "true_peel_n": 9.595616808747666
+    },
+    {
+      "id": "seal-in-071",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.3784839572842964,
+      "humidity": 46.11110936744563,
+      "stock_gsm": 161.33519428017678,
+      "true_peel_n": 14.330900053936947
+    },
+    {
+      "id": "seal-in-073",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.8087847683798577,
+      "humidity": 47.86131095341325,
+      "stock_gsm": 108.51601294443023,
+      "true_peel_n": 12.037660812497359
+    },
+    {
+      "id": "seal-in-074",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.3223943332250956,
+      "humidity": 58.16086512714219,
+      "stock_gsm": 103.16322912368554,
+      "true_peel_n": 11.969653272315266
+    },
+    {
+      "id": "seal-in-075",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.254984591974186,
+      "humidity": 44.77973522833473,
+      "stock_gsm": 273.73100924394237,
+      "true_peel_n": 18.451536846267334
+    },
+    {
+      "id": "seal-in-076",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.422052971893168,
+      "humidity": 41.97975041075612,
+      "stock_gsm": 177.92939686344118,
+      "true_peel_n": 16.04369893819455
+    },
+    {
+      "id": "seal-in-077",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.299354226084601,
+      "humidity": 65.18437203803742,
+      "stock_gsm": 159.1145988425701,
+      "true_peel_n": 13.695613541019458
+    },
+    {
+      "id": "seal-in-078",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.816202017114425,
+      "humidity": 68.93870072330063,
+      "stock_gsm": 249.846352938332,
+      "true_peel_n": 18.75518107383594
+    },
+    {
+      "id": "seal-in-079",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.964232545516242,
+      "humidity": 60.2633247480271,
+      "stock_gsm": 252.96823193983883,
+      "true_peel_n": 18.334255581575203
+    },
+    {
+      "id": "seal-in-080",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.7698953289957062,
+      "humidity": 31.75331948041248,
+      "stock_gsm": 105.28703555042514,
+      "true_peel_n": 12.696222416116763
+    },
+    {
+      "id": "seal-in-081",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.642701557289154,
+      "humidity": 38.56939704674028,
+      "stock_gsm": 264.3693277158255,
+      "true_peel_n": 20.628988349929585
+    },
+    {
+      "id": "seal-in-082",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 7.0728323335980345,
+      "humidity": 45.859554990764586,
+      "stock_gsm": 273.11288834399613,
+      "true_peel_n": 18.014843028565572
+    },
+    {
+      "id": "seal-in-083",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.214203698590579,
+      "humidity": 45.9684384008319,
+      "stock_gsm": 165.44424737931035,
+      "true_peel_n": 13.920548950600239
+    },
+    {
+      "id": "seal-in-084",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.245529376576884,
+      "humidity": 63.48265426880037,
+      "stock_gsm": 228.59310478761435,
+      "true_peel_n": 11.310226878698376
+    },
+    {
+      "id": "seal-in-085",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.066614131827384,
+      "humidity": 39.670820243180145,
+      "stock_gsm": 116.33106760646834,
+      "true_peel_n": 11.41408396754962
+    },
+    {
+      "id": "seal-in-086",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.741317530736988,
+      "humidity": 67.26237556749348,
+      "stock_gsm": 143.01834447474224,
+      "true_peel_n": 15.811568326969002
+    },
+    {
+      "id": "seal-in-087",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.5703965396577195,
+      "humidity": 42.320463321760144,
+      "stock_gsm": 163.99374311136964,
+      "true_peel_n": 14.2869142924276
+    },
+    {
+      "id": "seal-in-088",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.0049921830475785,
+      "humidity": 63.823293398171415,
+      "stock_gsm": 245.44955117134592,
+      "true_peel_n": 16.556514224793165
+    },
+    {
+      "id": "seal-in-089",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.9709340583798785,
+      "humidity": 47.75539481050761,
+      "stock_gsm": 211.97104282865993,
+      "true_peel_n": 15.246877613443205
+    },
+    {
+      "id": "seal-in-090",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.148289582971506,
+      "humidity": 46.312188010908685,
+      "stock_gsm": 170.068291196823,
+      "true_peel_n": 14.796014387807494
+    },
+    {
+      "id": "seal-in-091",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.227522240284315,
+      "humidity": 54.538824758485575,
+      "stock_gsm": 114.64089139477062,
+      "true_peel_n": 13.738231077220176
+    },
+    {
+      "id": "seal-in-092",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.407932543262152,
+      "humidity": 66.86415174938672,
+      "stock_gsm": 111.1582846104608,
+      "true_peel_n": 12.389051109896961
+    },
+    {
+      "id": "seal-in-093",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.614488240923256,
+      "humidity": 65.19385538424427,
+      "stock_gsm": 224.7136267228978,
+      "true_peel_n": 5.359627800273035
+    },
+    {
+      "id": "seal-in-094",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.1020762698855915,
+      "humidity": 41.39347838218548,
+      "stock_gsm": 265.2839267560811,
+      "true_peel_n": 20.71150043545785
+    },
+    {
+      "id": "seal-in-095",
+      "status": "reserved",
+      "return_count": 1,
+      "dwell_s": 3.4474682290814087,
+      "humidity": 31.555273566316984,
+      "stock_gsm": 232.15405213500918,
+      "true_peel_n": 24.098599775267367
+    },
+    {
+      "id": "seal-in-096",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.504663564786274,
+      "humidity": 58.880332746384454,
+      "stock_gsm": 274.4977952048979,
+      "true_peel_n": 12.75814173190501
+    },
+    {
+      "id": "seal-in-097",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.128836052193966,
+      "humidity": 52.22633978823234,
+      "stock_gsm": 243.7275890850958,
+      "true_peel_n": 15.307078198454752
+    },
+    {
+      "id": "seal-in-098",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.015922119877786,
+      "humidity": 46.544931658509995,
+      "stock_gsm": 144.51096593209348,
+      "true_peel_n": 13.091018172575255
+    },
+    {
+      "id": "seal-in-099",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.9375813017986747,
+      "humidity": 48.23838063217944,
+      "stock_gsm": 128.52913705965193,
+      "true_peel_n": 13.198245037052754
+    },
+    {
+      "id": "seal-in-100",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.989088609417246,
+      "humidity": 62.333432898955735,
+      "stock_gsm": 125.84005656779007,
+      "true_peel_n": 22.215309458263512
+    },
+    {
+      "id": "seal-in-101",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.0321158701510456,
+      "humidity": 62.204762682917156,
+      "stock_gsm": 124.94676269234347,
+      "true_peel_n": 14.21423872345636
+    },
+    {
+      "id": "seal-in-102",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.921139781797451,
+      "humidity": 61.409524075547786,
+      "stock_gsm": 265.0457099888465,
+      "true_peel_n": 8.615700942560022
+    },
+    {
+      "id": "seal-in-103",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.34340447573714,
+      "humidity": 42.530867694026426,
+      "stock_gsm": 148.99924616147507,
+      "true_peel_n": 13.597272347214128
+    },
+    {
+      "id": "seal-in-104",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.370720493405267,
+      "humidity": 68.03429484676019,
+      "stock_gsm": 160.85220987076636,
+      "true_peel_n": 17.939083282657716
+    },
+    {
+      "id": "seal-in-105",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.830546402455396,
+      "humidity": 54.70689818127415,
+      "stock_gsm": 178.91590731828262,
+      "true_peel_n": 14.886788943389726
+    },
+    {
+      "id": "seal-in-106",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.130083652373177,
+      "humidity": 63.70815650880282,
+      "stock_gsm": 176.49786610754643,
+      "true_peel_n": 12.96157863711168
+    },
+    {
+      "id": "seal-in-107",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.6153816130796095,
+      "humidity": 47.891666336017316,
+      "stock_gsm": 122.33395937569192,
+      "true_peel_n": 13.426580816479479
+    },
+    {
+      "id": "seal-in-109",
+      "status": "spent",
+      "return_count": 0,
+      "dwell_s": 2.5884992079655125,
+      "humidity": 32.26558569754965,
+      "stock_gsm": 187.7727439461683,
+      "true_peel_n": 21.55525914531479
+    },
+    {
+      "id": "seal-in-110",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.456874250453801,
+      "humidity": 69.85167390735515,
+      "stock_gsm": 116.99411312453005,
+      "true_peel_n": 8.645044150764104
+    },
+    {
+      "id": "seal-in-111",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.9927351498741928,
+      "humidity": 55.94530499649597,
+      "stock_gsm": 260.8280604869312,
+      "true_peel_n": 13.37009830842882
+    },
+    {
+      "id": "seal-in-112",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 7.246285439703874,
+      "humidity": 57.76182432706864,
+      "stock_gsm": 163.13043891383006,
+      "true_peel_n": 19.95759387505896
+    },
+    {
+      "id": "seal-in-113",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.032210469475972,
+      "humidity": 55.280023853335294,
+      "stock_gsm": 201.78449532602565,
+      "true_peel_n": 14.15538178307377
+    },
+    {
+      "id": "seal-in-114",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.876271823586382,
+      "humidity": 47.99735321774497,
+      "stock_gsm": 155.8250946591271,
+      "true_peel_n": 14.539460248794738
+    },
+    {
+      "id": "seal-in-115",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.5998776385207485,
+      "humidity": 52.7054559507868,
+      "stock_gsm": 200.52417543840025,
+      "true_peel_n": 15.42940544914165
+    },
+    {
+      "id": "seal-in-116",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.383499131470307,
+      "humidity": 65.9378931215546,
+      "stock_gsm": 167.79828515240038,
+      "true_peel_n": 14.11664788078665
+    },
+    {
+      "id": "seal-in-117",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.9577525916866323,
+      "humidity": 69.29693849505325,
+      "stock_gsm": 184.83205916996835,
+      "true_peel_n": 6.813954125678761
+    },
+    {
+      "id": "seal-in-118",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 7.184614863443709,
+      "humidity": 59.76176781657702,
+      "stock_gsm": 156.81443608454867,
+      "true_peel_n": 20.985898860517427
+    },
+    {
+      "id": "seal-in-119",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.2550831900764794,
+      "humidity": 67.10814601934017,
+      "stock_gsm": 166.52029052076728,
+      "true_peel_n": 5.631478350211347
+    },
+    {
+      "id": "seal-in-120",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.209432163326565,
+      "humidity": 58.936035129468635,
+      "stock_gsm": 255.5278172335216,
+      "true_peel_n": 17.053830923559694
+    },
+    {
+      "id": "seal-in-121",
+      "status": "spent",
+      "return_count": 0,
+      "dwell_s": 6.340833526138908,
+      "humidity": 69.59125609781981,
+      "stock_gsm": 115.87038702620292,
+      "true_peel_n": 24.75123342665171
+    },
+    {
+      "id": "seal-in-122",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.091250082073648,
+      "humidity": 63.90945640707002,
+      "stock_gsm": 197.71786108787904,
+      "true_peel_n": 11.817755395865689
+    },
+    {
+      "id": "seal-in-123",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.989353196823032,
+      "humidity": 66.4330685411406,
+      "stock_gsm": 265.13550560779015,
+      "true_peel_n": 14.528949125057915
+    },
+    {
+      "id": "seal-in-124",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.130661170973918,
+      "humidity": 36.580050736898,
+      "stock_gsm": 240.22672986574017,
+      "true_peel_n": 18.820873548321956
+    },
+    {
+      "id": "seal-in-125",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.6016271219722364,
+      "humidity": 39.20799523596394,
+      "stock_gsm": 135.10818849950306,
+      "true_peel_n": 10.73321941234048
+    },
+    {
+      "id": "seal-in-126",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.717302221252744,
+      "humidity": 45.13973458885487,
+      "stock_gsm": 208.63929676203293,
+      "true_peel_n": 16.090439956742074
+    },
+    {
+      "id": "seal-in-127",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.888263776059507,
+      "humidity": 32.590702637059096,
+      "stock_gsm": 152.90207485130594,
+      "true_peel_n": 6.486458919353585
+    },
+    {
+      "id": "seal-in-128",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.0873668214516465,
+      "humidity": 36.399490976996404,
+      "stock_gsm": 244.72984129318127,
+      "true_peel_n": 22.46916631873324
+    },
+    {
+      "id": "seal-in-129",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.4785914664653124,
+      "humidity": 45.86045934871184,
+      "stock_gsm": 129.7266747514996,
+      "true_peel_n": 13.134550094569658
+    },
+    {
+      "id": "seal-in-130",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.504686516273818,
+      "humidity": 41.030995074390894,
+      "stock_gsm": 170.09908092472708,
+      "true_peel_n": 13.335813247039098
+    },
+    {
+      "id": "seal-in-131",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.616738969812013,
+      "humidity": 34.04367592957134,
+      "stock_gsm": 135.7302572435409,
+      "true_peel_n": 9.121715569523104
+    },
+    {
+      "id": "seal-in-132",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.5822633376642123,
+      "humidity": 31.775679605264905,
+      "stock_gsm": 140.453228340189,
+      "true_peel_n": 17.1563514748772
+    },
+    {
+      "id": "seal-in-133",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.620613235447731,
+      "humidity": 43.24290984964641,
+      "stock_gsm": 226.27772854589466,
+      "true_peel_n": 15.489688093350152
+    },
+    {
+      "id": "seal-in-134",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 7.719664029717384,
+      "humidity": 33.37905372922748,
+      "stock_gsm": 236.82921432978102,
+      "true_peel_n": 13.010085706027656
+    },
+    {
+      "id": "seal-in-135",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.2941880379826465,
+      "humidity": 56.68483622019917,
+      "stock_gsm": 149.11805275885575,
+      "true_peel_n": 13.613101254048475
+    },
+    {
+      "id": "seal-in-136",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.8375145946541425,
+      "humidity": 33.87496778465697,
+      "stock_gsm": 147.5883168619855,
+      "true_peel_n": 14.158400743698332
+    },
+    {
+      "id": "seal-in-137",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.202433995883441,
+      "humidity": 49.572421792093316,
+      "stock_gsm": 140.01770082532218,
+      "true_peel_n": 12.83693195032586
+    },
+    {
+      "id": "seal-in-138",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.38968228922776,
+      "humidity": 39.807191287004215,
+      "stock_gsm": 128.9009826658364,
+      "true_peel_n": 11.402043325471887
+    },
+    {
+      "id": "seal-in-139",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.222727164053433,
+      "humidity": 66.63346914333013,
+      "stock_gsm": 159.14757331333587,
+      "true_peel_n": 13.180421896720393
+    },
+    {
+      "id": "seal-in-140",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 7.031763174726761,
+      "humidity": 62.54656957783102,
+      "stock_gsm": 101.10070998555332,
+      "true_peel_n": 22.902515225078783
+    },
+    {
+      "id": "seal-in-141",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.801943843817522,
+      "humidity": 44.934228762328715,
+      "stock_gsm": 143.39272690025905,
+      "true_peel_n": 13.705052452341715
+    },
+    {
+      "id": "seal-in-142",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.8740670453733745,
+      "humidity": 57.765006418425386,
+      "stock_gsm": 183.87325539737822,
+      "true_peel_n": 13.024217997236677
+    },
+    {
+      "id": "seal-in-143",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.3365409300662225,
+      "humidity": 50.282658647828676,
+      "stock_gsm": 234.136678440664,
+      "true_peel_n": 16.79673721757191
+    },
+    {
+      "id": "seal-in-144",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 7.611505889327495,
+      "humidity": 47.71895891474652,
+      "stock_gsm": 143.56861953971352,
+      "true_peel_n": 14.508149291462804
+    },
+    {
+      "id": "seal-in-145",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.230632408015139,
+      "humidity": 50.37832333197973,
+      "stock_gsm": 251.9777438189587,
+      "true_peel_n": 17.065514368334433
+    },
+    {
+      "id": "seal-in-146",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.787042869834718,
+      "humidity": 39.00943885083215,
+      "stock_gsm": 213.53654343050073,
+      "true_peel_n": 19.38276558738374
+    },
+    {
+      "id": "seal-in-147",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.004294046169335,
+      "humidity": 33.41743612235424,
+      "stock_gsm": 192.1424321981764,
+      "true_peel_n": 14.80385056035137
+    },
+    {
+      "id": "seal-in-148",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.066605404916814,
+      "humidity": 54.48532845641235,
+      "stock_gsm": 273.6631629809625,
+      "true_peel_n": 12.557983642563896
+    },
+    {
+      "id": "seal-in-149",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.4222372179907388,
+      "humidity": 53.038220135013006,
+      "stock_gsm": 127.57652685084349,
+      "true_peel_n": 11.111247682164576
+    },
+    {
+      "id": "seal-in-150",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.5464149947793264,
+      "humidity": 34.69216442423061,
+      "stock_gsm": 199.36002495913874,
+      "true_peel_n": 19.094604754260484
+    },
+    {
+      "id": "seal-in-151",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.41439675274552,
+      "humidity": 58.23708328990167,
+      "stock_gsm": 256.11472158540766,
+      "true_peel_n": 16.666207307065402
+    },
+    {
+      "id": "seal-in-152",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.580091477280328,
+      "humidity": 55.763963008629176,
+      "stock_gsm": 167.59487589921204,
+      "true_peel_n": 11.21373368406831
+    },
+    {
+      "id": "seal-in-153",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.6267693966223473,
+      "humidity": 53.98929342519564,
+      "stock_gsm": 134.16772514080498,
+      "true_peel_n": 12.886360270144262
+    },
+    {
+      "id": "seal-in-154",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.1667438696174006,
+      "humidity": 35.28244086955004,
+      "stock_gsm": 173.08231224648284,
+      "true_peel_n": 19.066265500977853
+    },
+    {
+      "id": "seal-in-155",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.0460099506207765,
+      "humidity": 58.7706068119218,
+      "stock_gsm": 209.20112910544776,
+      "true_peel_n": 8.158725333719236
+    },
+    {
+      "id": "seal-in-156",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.461011221618913,
+      "humidity": 69.47703273784333,
+      "stock_gsm": 178.63171499993655,
+      "true_peel_n": 13.295202331988309
+    },
+    {
+      "id": "seal-in-157",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.339686933266972,
+      "humidity": 34.038259892635445,
+      "stock_gsm": 266.11079762766803,
+      "true_peel_n": 23.195748845493714
+    },
+    {
+      "id": "seal-in-158",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.648404985255284,
+      "humidity": 56.27014093136333,
+      "stock_gsm": 252.99437008445327,
+      "true_peel_n": 18.707559357899118
+    },
+    {
+      "id": "seal-in-159",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.97910272783049,
+      "humidity": 61.73103385767801,
+      "stock_gsm": 212.8191757632206,
+      "true_peel_n": 20.30262634775045
+    },
+    {
+      "id": "seal-in-160",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.058109085656409,
+      "humidity": 42.881649477024546,
+      "stock_gsm": 213.81275314576823,
+      "true_peel_n": 17.420496704974298
+    },
+    {
+      "id": "seal-in-161",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.115805064524359,
+      "humidity": 52.84386310837283,
+      "stock_gsm": 221.60385330134207,
+      "true_peel_n": 12.224917251208078
+    },
+    {
+      "id": "seal-in-162",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.009872064184192,
+      "humidity": 52.83300270263694,
+      "stock_gsm": 128.18447626764367,
+      "true_peel_n": 14.403901850450808
+    },
+    {
+      "id": "seal-in-163",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.76175625453263,
+      "humidity": 67.10057738669806,
+      "stock_gsm": 181.65241120504535,
+      "true_peel_n": 15.024456707485253
+    },
+    {
+      "id": "seal-in-164",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.268645145417651,
+      "humidity": 69.3460195971052,
+      "stock_gsm": 248.8301455433292,
+      "true_peel_n": 7.856441360741267
+    },
+    {
+      "id": "seal-in-165",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.994189484921562,
+      "humidity": 57.90673955593002,
+      "stock_gsm": 163.96425858455473,
+      "true_peel_n": 18.992858123806744
+    },
+    {
+      "id": "seal-in-166",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 3.6256072955656964,
+      "humidity": 34.08857437059096,
+      "stock_gsm": 106.67262629838862,
+      "true_peel_n": 10.353049118945108
+    },
+    {
+      "id": "seal-in-167",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.8313940505165505,
+      "humidity": 37.331089880121965,
+      "stock_gsm": 111.79754556577544,
+      "true_peel_n": 12.960620091111009
+    },
+    {
+      "id": "seal-in-168",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.883541570558389,
+      "humidity": 41.817175594371285,
+      "stock_gsm": 217.8687439939682,
+      "true_peel_n": 16.417037949371643
+    },
+    {
+      "id": "seal-in-169",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.3026473979792,
+      "humidity": 37.604526588898615,
+      "stock_gsm": 125.2490631215772,
+      "true_peel_n": 8.66219075287675
+    },
+    {
+      "id": "seal-in-170",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.365369619679839,
+      "humidity": 55.54492769105735,
+      "stock_gsm": 271.806098072562,
+      "true_peel_n": 14.49728746038116
+    },
+    {
+      "id": "seal-in-171",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.507583491198032,
+      "humidity": 31.862842827599398,
+      "stock_gsm": 102.79395601401151,
+      "true_peel_n": 12.845502036999942
+    },
+    {
+      "id": "seal-in-172",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.849799298104778,
+      "humidity": 42.82773482819733,
+      "stock_gsm": 241.57046210673445,
+      "true_peel_n": 16.641970409732366
+    },
+    {
+      "id": "seal-in-173",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.64067158196273,
+      "humidity": 55.373885504403106,
+      "stock_gsm": 243.6364995244685,
+      "true_peel_n": 13.78995459800245
+    },
+    {
+      "id": "seal-in-174",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.734481679288054,
+      "humidity": 60.4430175692545,
+      "stock_gsm": 277.2265875004405,
+      "true_peel_n": 15.53837528139418
+    },
+    {
+      "id": "seal-in-175",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.6983161063979066,
+      "humidity": 46.90084677920697,
+      "stock_gsm": 276.03143716712054,
+      "true_peel_n": 17.972916385199913
+    },
+    {
+      "id": "seal-in-176",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 4.32088241777493,
+      "humidity": 59.13366492637596,
+      "stock_gsm": 233.5343845754776,
+      "true_peel_n": 12.50960167207842
+    },
+    {
+      "id": "seal-in-177",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 2.795316136900057,
+      "humidity": 39.92875309925036,
+      "stock_gsm": 269.29862597151737,
+      "true_peel_n": 22.61174266641624
+    },
+    {
+      "id": "seal-in-178",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 5.873179915929035,
+      "humidity": 47.25931860227155,
+      "stock_gsm": 266.9654057222534,
+      "true_peel_n": 17.890716474291857
+    },
+    {
+      "id": "seal-in-179",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 7.746583619890064,
+      "humidity": 56.81741131089293,
+      "stock_gsm": 144.3941806277581,
+      "true_peel_n": 20.090412252589076
+    },
+    {
+      "id": "seal-in-180",
+      "status": "available",
+      "return_count": 0,
+      "dwell_s": 6.515283547831462,
+      "humidity": 60.27827271651212,
+      "stock_gsm": 181.8584555773869,
+      "true_peel_n": 18.491816787212322
+    }
+  ],
+  "consumed_coupon_ids": [
+    "seal-in-051",
+    "seal-in-109",
+    "seal-in-121"
+  ],
+  "returned_coupon_ids": [
+    "seal-in-095"
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "tick": 0,
+      "kind": "session_ready",
+      "coupon_count": 129,
+      "group_ids": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "seq": 2,
+      "tick": 1,
+      "kind": "order_opened",
+      "order": "O-001",
+      "group": "A",
+      "coupon": "seal-in-051",
+      "waiters": [
+        "A"
+      ],
+      "created": true,
+      "predictions": {
+        "coupon_id": "seal-in-051",
+        "linear_peel_n": 21.08486,
+        "interaction_peel_n": 2.156408,
+        "gap_n": 18.928452
+      }
+    },
+    {
+      "seq": 3,
+      "tick": 1,
+      "kind": "submit_joined_order",
+      "group": "B",
+      "coupon": "seal-in-051",
+      "order": "O-001",
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "created": false,
+      "predictions": {
+        "coupon_id": "seal-in-051",
+        "linear_peel_n": 18.221541,
+        "interaction_peel_n": 1.853383,
+        "gap_n": 16.368158
+      }
+    },
+    {
+      "seq": 4,
+      "tick": 2,
+      "kind": "late_record_received",
+      "group": "A",
+      "record_id": "seal-in-072",
+      "measured_count": 25,
+      "model_version": 2
+    },
+    {
+      "seq": 5,
+      "tick": 2,
+      "kind": "reselection_after_late_record",
+      "group": "A",
+      "order": "O-001",
+      "old_coupon": "seal-in-051",
+      "new_coupon": "seal-in-095",
+      "new_predictions": {
+        "coupon_id": "seal-in-095",
+        "linear_peel_n": 9.981501,
+        "interaction_peel_n": 22.872013,
+        "gap_n": 12.890513
+      }
+    },
+    {
+      "seq": 6,
+      "tick": 2,
+      "kind": "group_swapped_before_start",
+      "group": "A",
+      "order": "O-001",
+      "coupon": "seal-in-051",
+      "new_coupon": "seal-in-095",
+      "remaining_waiters": [
+        "B"
+      ]
+    },
+    {
+      "seq": 7,
+      "tick": 2,
+      "kind": "original_order_continues",
+      "order": "O-001",
+      "coupon": "seal-in-051",
+      "waiters": [
+        "B"
+      ]
+    },
+    {
+      "seq": 8,
+      "tick": 2,
+      "kind": "order_opened",
+      "order": "O-002",
+      "group": "A",
+      "coupon": "seal-in-095",
+      "waiters": [
+        "A"
+      ],
+      "created": true,
+      "predictions": {
+        "coupon_id": "seal-in-095",
+        "linear_peel_n": 9.981501,
+        "interaction_peel_n": 22.872013,
+        "gap_n": 12.890513
+      }
+    },
+    {
+      "seq": 9,
+      "tick": 3,
+      "kind": "pull_started",
+      "order": "O-001",
+      "coupon": "seal-in-051",
+      "attempt": 1,
+      "waiters": [
+        "B"
+      ],
+      "consumed_coupons": [
+        "seal-in-051"
+      ]
+    },
+    {
+      "seq": 10,
+      "tick": 4,
+      "kind": "pull_attempt_failed",
+      "order": "O-001",
+      "coupon": "seal-in-051",
+      "attempt": 1,
+      "reason": "测力仪读数超时，本次开拉尝试未取得读数"
+    },
+    {
+      "seq": 11,
+      "tick": 5,
+      "kind": "pull_retried",
+      "order": "O-001",
+      "coupon": "seal-in-051",
+      "attempt": 2,
+      "consumed_coupon_count": 1
+    },
+    {
+      "seq": 12,
+      "tick": 6,
+      "kind": "pull_completed",
+      "order": "O-001",
+      "coupon": "seal-in-051",
+      "measured_peel_n": 1.173919,
+      "attempts": 2,
+      "waiters": [
+        "B"
+      ],
+      "delivered_to": [
+        "B"
+      ],
+      "consumed_coupon_count": 1
+    },
+    {
+      "seq": 13,
+      "tick": 7,
+      "kind": "late_record_received",
+      "group": "A",
+      "record_id": "seal-in-108",
+      "measured_count": 26,
+      "model_version": 3
+    },
+    {
+      "seq": 14,
+      "tick": 7,
+      "kind": "reselection_after_late_record",
+      "group": "A",
+      "order": "O-002",
+      "old_coupon": "seal-in-095",
+      "new_coupon": "seal-in-109",
+      "new_predictions": {
+        "coupon_id": "seal-in-109",
+        "linear_peel_n": 6.756109,
+        "interaction_peel_n": 20.935742,
+        "gap_n": 14.179633
+      }
+    },
+    {
+      "seq": 15,
+      "tick": 7,
+      "kind": "group_swapped_before_start",
+      "group": "A",
+      "order": "O-002",
+      "coupon": "seal-in-095",
+      "new_coupon": "seal-in-109",
+      "remaining_waiters": []
+    },
+    {
+      "seq": 16,
+      "tick": 7,
+      "kind": "coupon_returned_to_pool",
+      "coupon": "seal-in-095",
+      "order": "O-002",
+      "return_count": 1
+    },
+    {
+      "seq": 17,
+      "tick": 7,
+      "kind": "order_opened",
+      "order": "O-003",
+      "group": "A",
+      "coupon": "seal-in-109",
+      "waiters": [
+        "A"
+      ],
+      "created": true,
+      "predictions": {
+        "coupon_id": "seal-in-109",
+        "linear_peel_n": 6.756109,
+        "interaction_peel_n": 20.935742,
+        "gap_n": 14.179633
+      }
+    },
+    {
+      "seq": 18,
+      "tick": 8,
+      "kind": "pull_started",
+      "order": "O-003",
+      "coupon": "seal-in-109",
+      "attempt": 1,
+      "waiters": [
+        "A"
+      ],
+      "consumed_coupons": [
+        "seal-in-051",
+        "seal-in-109"
+      ]
+    },
+    {
+      "seq": 19,
+      "tick": 9,
+      "kind": "pull_completed",
+      "order": "O-003",
+      "coupon": "seal-in-109",
+      "measured_peel_n": 21.555259,
+      "attempts": 1,
+      "waiters": [
+        "A"
+      ],
+      "delivered_to": [
+        "A"
+      ],
+      "consumed_coupon_count": 2
+    },
+    {
+      "seq": 20,
+      "tick": 10,
+      "kind": "order_opened",
+      "order": "O-004",
+      "group": "A",
+      "coupon": "seal-in-121",
+      "waiters": [
+        "A"
+      ],
+      "created": true,
+      "predictions": {
+        "coupon_id": "seal-in-121",
+        "linear_peel_n": 13.488227,
+        "interaction_peel_n": 24.349835,
+        "gap_n": 10.861607
+      }
+    },
+    {
+      "seq": 21,
+      "tick": 10,
+      "kind": "submit_joined_order",
+      "group": "B",
+      "coupon": "seal-in-121",
+      "order": "O-004",
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "created": false,
+      "predictions": {
+        "coupon_id": "seal-in-121",
+        "linear_peel_n": 9.960466,
+        "interaction_peel_n": 23.80656,
+        "gap_n": 13.846093
+      }
+    },
+    {
+      "seq": 22,
+      "tick": 11,
+      "kind": "pull_started",
+      "order": "O-004",
+      "coupon": "seal-in-121",
+      "attempt": 1,
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "consumed_coupons": [
+        "seal-in-051",
+        "seal-in-109",
+        "seal-in-121"
+      ]
+    },
+    {
+      "seq": 23,
+      "tick": 12,
+      "kind": "late_record_received",
+      "group": "A",
+      "record_id": "seal-in-061",
+      "measured_count": 28,
+      "model_version": 5
+    },
+    {
+      "seq": 24,
+      "tick": 12,
+      "kind": "reselection_after_late_record",
+      "group": "A",
+      "order": "O-004",
+      "old_coupon": "seal-in-121",
+      "new_coupon": "seal-in-063",
+      "new_predictions": {
+        "coupon_id": "seal-in-063",
+        "linear_peel_n": 14.925909,
+        "interaction_peel_n": 25.926376,
+        "gap_n": 11.000466
+      }
+    },
+    {
+      "seq": 25,
+      "tick": 12,
+      "kind": "swap_blocked_after_start",
+      "group": "A",
+      "order": "O-004",
+      "coupon": "seal-in-121",
+      "state": "pulling",
+      "stay_waiters": [
+        "A",
+        "B"
+      ],
+      "next_round_choice": {
+        "coupon_id": "seal-in-063",
+        "linear_peel_n": 14.925909,
+        "interaction_peel_n": 25.926376,
+        "gap_n": 11.000466
+      }
+    },
+    {
+      "seq": 26,
+      "tick": 13,
+      "kind": "pull_completed",
+      "order": "O-004",
+      "coupon": "seal-in-121",
+      "measured_peel_n": 24.751233,
+      "attempts": 1,
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "delivered_to": [
+        "A",
+        "B"
+      ],
+      "consumed_coupon_count": 3
+    },
+    {
+      "seq": 27,
+      "tick": 14,
+      "kind": "order_opened",
+      "order": "O-005",
+      "group": "A",
+      "coupon": "seal-in-095",
+      "waiters": [
+        "A"
+      ],
+      "created": true,
+      "predictions": {
+        "coupon_id": "seal-in-095",
+        "linear_peel_n": 10.928529,
+        "interaction_peel_n": 23.551479,
+        "gap_n": 12.622951
+      }
+    },
+    {
+      "seq": 28,
+      "tick": 14,
+      "kind": "order_opened",
+      "order": "O-006",
+      "group": "B",
+      "coupon": "seal-in-063",
+      "waiters": [
+        "B"
+      ],
+      "created": true,
+      "predictions": {
+        "coupon_id": "seal-in-063",
+        "linear_peel_n": 15.322067,
+        "interaction_peel_n": 25.556623,
+        "gap_n": 10.234556
+      }
+    }
+  ],
+  "invariant_violations": []
+}

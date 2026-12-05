@@ -1,0 +1,461 @@
+{
+  "scenario": {
+    "title": "补测封签双模型选片协调演练",
+    "data_source": "backend/src/domain/fixture.py:sample_rows（numpy default_rng seed=554，180 行 seal-coupon-p02 合成观测）",
+    "models": {
+      "linear": "StandardScaler + Ridge(alpha=0.5)",
+      "interaction": "StandardScaler + PolynomialFeatures(degree=2, interaction_only=True, include_bias=False) + Ridge(alpha=0.5)",
+      "selection": "argmax |pred_interaction - pred_linear|",
+      "alpha": 0.5
+    },
+    "groups": [
+      {
+        "id": "A",
+        "label": "甲组",
+        "initial_measured_ids": [
+          "seal-in-001",
+          "seal-in-002",
+          "seal-in-003",
+          "seal-in-004",
+          "seal-in-005",
+          "seal-in-006",
+          "seal-in-007",
+          "seal-in-008",
+          "seal-in-009",
+          "seal-in-010",
+          "seal-in-011",
+          "seal-in-012",
+          "seal-in-013",
+          "seal-in-014",
+          "seal-in-015",
+          "seal-in-016",
+          "seal-in-017",
+          "seal-in-018",
+          "seal-in-019",
+          "seal-in-020",
+          "seal-in-021",
+          "seal-in-022",
+          "seal-in-023",
+          "seal-in-024"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "乙组",
+        "initial_measured_ids": [
+          "seal-in-025",
+          "seal-in-026",
+          "seal-in-027",
+          "seal-in-028",
+          "seal-in-029",
+          "seal-in-030",
+          "seal-in-031",
+          "seal-in-032",
+          "seal-in-033",
+          "seal-in-034",
+          "seal-in-035",
+          "seal-in-036",
+          "seal-in-037",
+          "seal-in-038",
+          "seal-in-039",
+          "seal-in-040",
+          "seal-in-041",
+          "seal-in-042",
+          "seal-in-043",
+          "seal-in-044",
+          "seal-in-045",
+          "seal-in-046",
+          "seal-in-047",
+          "seal-in-048"
+        ]
+      }
+    ],
+    "late_records": [
+      {
+        "at_tick": 2,
+        "group": "A",
+        "coupon_id": "seal-in-072",
+        "note": "第一条晚到测力记录：甲重拟合后改选，原共同片 O-001 仍有乙等待"
+      },
+      {
+        "at_tick": 7,
+        "group": "A",
+        "coupon_id": "seal-in-108",
+        "note": "第二条晚到测力记录：甲从独占订单 O-002 改选，原片无人等待而退回"
+      },
+      {
+        "at_tick": 12,
+        "group": "A",
+        "coupon_id": "seal-in-061",
+        "note": "第三条晚到测力记录：到达时 O-004 已开拉，只能共等测完"
+      }
+    ],
+    "timeline": [
+      {
+        "tick": 1,
+        "event": "甲、乙同一时刻提交各自双模型差值最大片",
+        "expect": "同片只开一单"
+      },
+      {
+        "tick": 2,
+        "event": "甲收到晚到记录 seal-in-072 并重拟合",
+        "expect": "甲换片 051→095；O-001 仍有乙，照拉"
+      },
+      {
+        "tick": 3,
+        "event": "O-001(seal-in-051) 开拉（第 1 次尝试）",
+        "expect": "消耗 051 一片"
+      },
+      {
+        "tick": 4,
+        "event": "O-001 测力记录超时，本次尝试失败",
+        "expect": "订单仍在拉取中"
+      },
+      {
+        "tick": 5,
+        "event": "O-001 开拉重试（第 2 次尝试）",
+        "expect": "同片同单，不重复耗片"
+      },
+      {
+        "tick": 6,
+        "event": "O-001 测完，peel 取 fixture 真值",
+        "expect": "051 报废；实测值只交付当时等待者乙"
+      },
+      {
+        "tick": 7,
+        "event": "甲收到晚到记录 seal-in-108 并重拟合",
+        "expect": "甲从 O-002(095) 改选 109；O-002 无等待者，095 退回池"
+      },
+      {
+        "tick": 8,
+        "event": "O-003(seal-in-109) 开拉",
+        "expect": "消耗 109 一片"
+      },
+      {
+        "tick": 9,
+        "event": "O-003 测完",
+        "expect": "109 报废；实测值交付甲"
+      },
+      {
+        "tick": 10,
+        "event": "甲、乙同一时刻再次提交选片",
+        "expect": "共同首选 121，只开 O-004 一单"
+      },
+      {
+        "tick": 11,
+        "event": "O-004(seal-in-121) 开拉",
+        "expect": "消耗 121 一片"
+      },
+      {
+        "tick": 12,
+        "event": "甲收到晚到记录 seal-in-061",
+        "expect": "原片已开拉，换片被阻止；甲乙共等 O-004"
+      },
+      {
+        "tick": 13,
+        "event": "O-004 测完",
+        "expect": "121 报废；实测值同时并入甲、乙实测集"
+      },
+      {
+        "tick": 14,
+        "event": "甲、乙各自用更新后的模型做下次选片并提交",
+        "expect": "最终按组回读等待片与两种预测"
+      }
+    ]
+  },
+  "readback": [
+    {
+      "group_id": "A",
+      "group_label": "甲组",
+      "model_version": 6,
+      "measured_coupon_count": 29,
+      "waiting_order_id": "O-005",
+      "waiting_coupon_id": "seal-in-095",
+      "order_state": "open",
+      "predictions": {
+        "linear_peel_n": 10.928529,
+        "interaction_peel_n": 23.551479,
+        "gap_n": 12.622951
+      },
+      "selection_rule": "argmax |p_interaction - p_linear| over unspent coupons",
+      "order_attempts": 0,
+      "predictions_at_submission": {
+        "coupon_id": "seal-in-095",
+        "linear_peel_n": 10.928529,
+        "interaction_peel_n": 23.551479,
+        "gap_n": 12.622951
+      }
+    },
+    {
+      "group_id": "B",
+      "group_label": "乙组",
+      "model_version": 3,
+      "measured_coupon_count": 26,
+      "waiting_order_id": "O-006",
+      "waiting_coupon_id": "seal-in-063",
+      "order_state": "open",
+      "predictions": {
+        "linear_peel_n": 15.322067,
+        "interaction_peel_n": 25.556623,
+        "gap_n": 10.234556
+      },
+      "selection_rule": "argmax |p_interaction - p_linear| over unspent coupons",
+      "order_attempts": 0,
+      "predictions_at_submission": {
+        "coupon_id": "seal-in-063",
+        "linear_peel_n": 15.322067,
+        "interaction_peel_n": 25.556623,
+        "gap_n": 10.234556
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "rule": "两组同时提交同一片只开一单",
+      "covered": true,
+      "evidence": {
+        "order": "O-001",
+        "coupon": "seal-in-051",
+        "waiters": [
+          "A",
+          "B"
+        ],
+        "A_created_order": true,
+        "B_created_order": false
+      }
+    },
+    {
+      "rule": "晚到记录后尚未开拉即给该组换片",
+      "covered": true,
+      "evidence": {
+        "action": "swapped_before_start",
+        "old_order": "O-001",
+        "old_coupon": "seal-in-051",
+        "old_order_continues": true,
+        "returned": false,
+        "new_order": "O-002",
+        "new_coupon": "seal-in-095",
+        "new_order_created": true,
+        "choice": {
+          "coupon_id": "seal-in-095",
+          "linear_peel_n": 9.981501,
+          "interaction_peel_n": 22.872013,
+          "gap_n": 12.890513
+        }
+      }
+    },
+    {
+      "rule": "原片还有组等待就照拉（不退回）",
+      "covered": true,
+      "evidence": {
+        "order": "O-001",
+        "coupon": "seal-in-051",
+        "remaining_waiters": [
+          "B"
+        ]
+      }
+    },
+    {
+      "rule": "开拉重试不重复耗片",
+      "covered": true,
+      "evidence": {
+        "order": "O-001",
+        "coupon": "seal-in-051",
+        "attempts": 2,
+        "consumed_coupon_ids": [
+          "seal-in-051"
+        ]
+      }
+    },
+    {
+      "rule": "换片组不领取原片实测值",
+      "covered": true,
+      "evidence": {
+        "A_measured_ids": [
+          "seal-in-001",
+          "seal-in-002",
+          "seal-in-003",
+          "seal-in-004",
+          "seal-in-005",
+          "seal-in-006",
+          "seal-in-007",
+          "seal-in-008",
+          "seal-in-009",
+          "seal-in-010",
+          "seal-in-011",
+          "seal-in-012",
+          "seal-in-013",
+          "seal-in-014",
+          "seal-in-015",
+          "seal-in-016",
+          "seal-in-017",
+          "seal-in-018",
+          "seal-in-019",
+          "seal-in-020",
+          "seal-in-021",
+          "seal-in-022",
+          "seal-in-023",
+          "seal-in-024",
+          "seal-in-072"
+        ],
+        "B_has_shared_result": true
+      }
+    },
+    {
+      "rule": "甲换片后持有独占订单",
+      "covered": true,
+      "evidence": {
+        "order": "O-002",
+        "coupon": "seal-in-095",
+        "waiters": [
+          "A"
+        ]
+      }
+    },
+    {
+      "rule": "没人等原片才退回试片池",
+      "covered": true,
+      "evidence": {
+        "action": "swapped_before_start",
+        "old_order": "O-002",
+        "old_coupon": "seal-in-095",
+        "old_order_continues": false,
+        "returned": true,
+        "new_order": "O-003",
+        "new_coupon": "seal-in-109",
+        "new_order_created": true,
+        "choice": {
+          "coupon_id": "seal-in-109",
+          "linear_peel_n": 6.756109,
+          "interaction_peel_n": 20.935742,
+          "gap_n": 14.179633
+        }
+      }
+    },
+    {
+      "rule": "退回后改选产生新订单",
+      "covered": true,
+      "evidence": {
+        "order": "O-003",
+        "coupon": "seal-in-109"
+      }
+    },
+    {
+      "rule": "独占片测完实测值并入本组",
+      "covered": true,
+      "evidence": {
+        "order": "O-003",
+        "coupon": "seal-in-109",
+        "measured_peel_n": 21.555259
+      }
+    },
+    {
+      "rule": "第二轮同时同片提交仍只开一单",
+      "covered": true,
+      "evidence": {
+        "order": "O-004",
+        "coupon": "seal-in-121",
+        "waiters": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "rule": "原片先开拉则两组都等测完（晚到记录不触发换片）",
+      "covered": true,
+      "evidence": {
+        "action": "stayed_until_completion",
+        "order_id": "O-004",
+        "coupon": "seal-in-121",
+        "next_round_choice": {
+          "coupon_id": "seal-in-063",
+          "linear_peel_n": 14.925909,
+          "interaction_peel_n": 25.926376,
+          "gap_n": 11.000466
+        }
+      }
+    },
+    {
+      "rule": "共等片实测值各自用于下次选片",
+      "covered": true,
+      "evidence": {
+        "order": "O-004",
+        "coupon": "seal-in-121",
+        "measured_peel_n": 24.751233,
+        "A_count": 29,
+        "B_count": 26
+      }
+    }
+  ],
+  "orders_summary": [
+    {
+      "id": "O-001",
+      "coupon_id": "seal-in-051",
+      "waiters": [
+        "B"
+      ],
+      "state": "done",
+      "attempts": 2,
+      "measured_peel_n": 1.173919
+    },
+    {
+      "id": "O-002",
+      "coupon_id": "seal-in-095",
+      "waiters": [],
+      "state": "cancelled",
+      "attempts": 0,
+      "measured_peel_n": null
+    },
+    {
+      "id": "O-003",
+      "coupon_id": "seal-in-109",
+      "waiters": [
+        "A"
+      ],
+      "state": "done",
+      "attempts": 1,
+      "measured_peel_n": 21.555259
+    },
+    {
+      "id": "O-004",
+      "coupon_id": "seal-in-121",
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "state": "done",
+      "attempts": 1,
+      "measured_peel_n": 24.751233
+    },
+    {
+      "id": "O-005",
+      "coupon_id": "seal-in-095",
+      "waiters": [
+        "A"
+      ],
+      "state": "open",
+      "attempts": 0,
+      "measured_peel_n": null
+    },
+    {
+      "id": "O-006",
+      "coupon_id": "seal-in-063",
+      "waiters": [
+        "B"
+      ],
+      "state": "open",
+      "attempts": 0,
+      "measured_peel_n": null
+    }
+  ],
+  "consumed_coupon_ids": [
+    "seal-in-051",
+    "seal-in-109",
+    "seal-in-121"
+  ],
+  "returned_coupon_ids": [
+    "seal-in-095"
+  ],
+  "invariant_violations": []
+}

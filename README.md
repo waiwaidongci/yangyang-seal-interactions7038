@@ -63,4 +63,29 @@ curl --fail http://127.0.0.1:18233/api/auth/login \
 
 本地开发可在宿主机运行 Python 3.11。安装 `backend/requirements.txt` 并设置 `DATABASE_URL`、`REDIS_URL`、`JWT_SECRET` 后，在 `backend/` 执行 `uvicorn src.app:app` 及 `python -m src.worker`。也可以直接通过 Compose 验证完整工作流。
 
+## 补测封签协调演练
+
+针对“补测封签：试片拉一次即报废，两组各用自己的实测片拟合原有线性与交叉项两种模型、选预测剥离力差最大的待测片；同片同时提交只开一单；晚到记录改选按开拉前后分别换片/共等/退回；重试不重复耗片”的交接规则，仓库附带一个不依赖数据库的确定性协调引擎与演练：
+
+```bash
+python3 supplement_drill.py          # 或 python3 solve.py
+# 等价入口：python3 backend/scripts/run_supplement_drill.py
+cd backend && pytest -q              # 17 项规则/回归/接口测试
+```
+
+- 核心状态机：`backend/src/domain/supplement.py`（`SupplementCoordinator`：选片、去重开单、晚到记录路由、开拉/失败/重试/完成、不变量校验、按组回读）。
+- 两种模型直接复用 `src/domain/algorithm.py` 的管线（`StandardScaler + Ridge(alpha=0.5)` 与 `degree=2, interaction_only` 多项式交叉 + Ridge），各组只在本组实测片上拟合。
+- 确定性时间线与固定角色分配：`backend/src/domain/supplement_scenario.py`，数据取自 `fixture.sample_rows()`（种子 554）。
+- 产物：`supplement_readback.json`（按组回读 + 分支覆盖）与 `supplement_trace.json`（订单/试片/28 条事件流水）。
+- HTTP 只读回读：`GET /api/supplement/readback`、`GET /api/supplement/drill`（经网关为 `http://127.0.0.1:18233/api/supplement/readback`，无需令牌）。
+
+本次确定性演练的最终按组回读（第 14 拍，单位 N）：
+
+| 组 | 等待试片 | 订单 | 线性模型预测 | 交叉项模型预测 | 预测差 |
+|---|---|---|---:|---:|---:|
+| 甲组 A | `seal-in-095`（O-005，退回后重选） | open | 10.928529 | 23.551479 | 12.622951 |
+| 乙组 B | `seal-in-063`（O-006） | open | 15.322067 | 25.556623 | 10.234556 |
+
+演练覆盖的关键轨迹：t1 甲乙同选 `seal-in-051` 只开 O-001；t2 甲凭晚到记录改选 `seal-in-095`，O-001 仍有乙等待而照拉，O-001 经历一次失败与重试（attempts=2）但 `seal-in-051` 只耗一片，实测值仅交付乙；t7 甲第二条晚到记录使其从独占的 O-002(`seal-in-095`) 改选 `seal-in-109`，O-002 无人等待遂把 095 退回池；t10 甲乙再次同选 `seal-in-121` 只开 O-004；t11 开拉后 t12 甲的晚到记录不能换片，两组共等，t13 测完的 121 实测值同时并入两组用于下次选片。实际耗片仅 `seal-in-051 / seal-in-109 / seal-in-121` 三片。
+
 License: MIT
